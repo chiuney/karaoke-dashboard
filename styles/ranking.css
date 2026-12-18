@@ -1,0 +1,12 @@
+.page-intro {
+  padding:44px 2px 0
+}
+.page-intro h2 {
+  font-size:28px;
+  margin-bottom:8px
+}
+.page-intro p:last-child {
+  color:var(--muted);
+  font-size:13px;
+  margin:0
+}
