@@ -1,5 +1,6 @@
-@import url("styles/base.css");
-@import url("styles/components.css?v=20261218-home-best-date");
-@import url("styles/ranking.css?v=20261218-ranking");
-@import url("styles/detail.css");
-@import url("styles/layout.css?v=20261218-ranking");
+@import url("styles/theme.css?v=20261218-modern-elegance");
+@import url("styles/base.css?v=20261218-modern-elegance");
+@import url("styles/components.css?v=20261218-modern-elegance");
+@import url("styles/ranking.css?v=20261218-modern-elegance");
+@import url("styles/detail.css?v=20261218-modern-elegance");
+@import url("styles/layout.css?v=20261218-modern-elegance");
