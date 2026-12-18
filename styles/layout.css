@@ -1,3 +1,4 @@
+/* Bottom navigation and viewport adjustments. */
 .tabs {
   position:fixed;
   z-index:10;
@@ -5,52 +6,45 @@
   left:0;
   right:0;
   margin:auto;
-  max-width:720px;
-  height:78px;
-  background:rgba(255,255,255,.96);
+  max-width:var(--page-max);
+  height:calc(var(--nav-height) + env(safe-area-inset-bottom));
+  background:var(--nav-bg);
   border-top:1px solid var(--line);
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
   padding-bottom:env(safe-area-inset-bottom)
 }
 .tab {
   border:0;
   background:none;
-  color:#89949d;
-  font-size:10px;
+  color:var(--muted);
+  font-size:var(--font-caption);
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:6px
+  gap:var(--space-1);
+  min-height:var(--control-height);
+  cursor:pointer
 }
 .tab span {
-  font-size:20px;
-  line-height:1
+  line-height:1.2
 }
 .tab.active {
   color:var(--accent);
-  font-weight:700
+  font-weight:var(--font-semibold)
 }
 @media(min-width:600px) {
   .content {
-  padding-left:32px;
-  padding-right:32px
-}
-.top {
-  padding-top:38px
-}
-.score-card {
-  padding:22px
-}
-.tabs {
-  border:1px solid var(--line);
-  border-bottom:0;
-  border-radius:18px 18px 0 0
-}
-
-}
-
-.tabs.tabs-three {
-  grid-template-columns:repeat(3,1fr)
+    padding-left:32px;
+    padding-right:32px
+  }
+  .top {
+    padding-top:38px
+  }
+  .tabs {
+    border:1px solid var(--line);
+    border-bottom:0;
+    border-radius:var(--radius-card) var(--radius-card) 0 0
+  }
 }
