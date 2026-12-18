@@ -1,137 +1,140 @@
+/* Reusable cards, section headings and home lists. */
 .metrics {
-  margin-top:28px
+  margin-top:var(--space-section)
+}
+.score-summary,.score-card,.recent,.table,.detail-list {
+  border:1px solid var(--line);
+  border-radius:var(--radius-card);
+  overflow:hidden
 }
 .score-summary {
   display:grid;
-  grid-template-columns:1fr 1px 1fr;
+  grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);
   align-items:center;
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  min-height:92px;
-  padding:14px 24px
+  background:var(--surface-accent);
+  min-height:80px;
+  padding:var(--space-3) var(--space-4)
 }
 .score-summary>div:not(.score-summary-divider) {
   display:flex;
   flex-direction:column;
-  gap:4px
+  gap:var(--space-1)
 }
 .score-summary>div:last-child {
   align-items:flex-end
 }
-.score-summary span {
+.score-summary span,.score-card span {
   color:var(--muted);
-  font-size:12px
+  font-size:var(--font-caption)
 }
 .score-summary strong {
-  font-size:24px;
-  letter-spacing:.02em;
-  font-weight:500;
-  font-variant-numeric:tabular-nums
+  font-size:var(--font-summary);
+  font-weight:var(--font-medium);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap
+}
+.score-summary>div:last-child strong {
+  color:var(--accent)
 }
 .score-summary-divider {
-  height:42px;
-  background:var(--line)
+  height:40px;
+  background:var(--line-accent)
 }
 .score-card {
   background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px 16px 20px
+  padding:var(--space-4)
 }
 .score-card span {
   display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:10px
+  margin-bottom:var(--space-2)
 }
 .score-card strong {
-  font-size:29px;
-  font-weight:500
+  font-size:var(--font-summary);
+  font-weight:var(--font-medium);
+  font-variant-numeric:tabular-nums
 }
 .section {
-  margin-top:36px
+  margin-top:var(--space-section)
 }
 .section-head {
   display:flex;
   justify-content:space-between;
-  align-items:baseline
+  align-items:center;
+  gap:var(--space-2);
+  margin-bottom:var(--space-2)
 }
-.section h2,.page-intro h2 {
-  font-size:19px;
-  font-weight:600;
-  margin:0 0 14px
+.section h2 {
+  font-size:var(--font-heading);
+  font-weight:var(--font-semibold);
+  margin:0 0 var(--space-2)
+}
+.section-head h2 {
+  margin:0
 }
 .link {
   border:0;
   background:none;
   color:var(--accent);
-  font-size:12px;
-  padding:0
+  font-size:var(--font-caption);
+  white-space:nowrap;
+  min-height:var(--control-height);
+  padding:0;
+  cursor:pointer
 }
 .recent,.table,.detail-list {
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden
+  background:var(--card)
 }
 .recent-row,.row,.detail-list>div {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:14px 15px;
   border-bottom:1px solid var(--line)
 }
 .recent-row:last-child,.row:last-child,.detail-list>div:last-child {
   border-bottom:0
 }
+.recent-row,.row {
+  display:flex;
+  align-items:center;
+  gap:var(--space-2);
+  padding:var(--space-3)
+}
 .recent-row>div,.primary {
   min-width:0;
-  flex:1
+  flex:1;
+  overflow-wrap:anywhere
 }
 .recent-row b,.primary b {
   display:block;
-  font-size:14px;
-  font-weight:550;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis
+  font-size:var(--font-body);
+  font-weight:var(--font-medium);
+  line-height:1.4
 }
-.recent-row small,.primary small {
+.recent-row small,.primary small,.home-best-score small {
   display:block;
   color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis
+  font-size:var(--font-caption);
+  line-height:1.35;
+  margin-top:var(--space-1)
 }
 .recent-row>span,.score,.detail-list b {
   font-variant-numeric:tabular-nums;
-  font-size:15px
+  font-size:var(--font-score);
+  font-weight:var(--font-medium);
+  text-align:right;
+  white-space:nowrap;
+  flex-shrink:0
 }
 .rank {
-  color:#9aa5ae;
-  width:22px;
-  font-size:12px
-}
-.count {
   color:var(--muted);
-  font-size:11px;
-  width:32px;
-  text-align:right
+  flex:0 0 18px;
+  text-align:center;
+  font-size:var(--font-caption);
+  font-variant-numeric:tabular-nums
 }
-
-/* Date of the highest score on the home page only. */
 .home-best-score {
-  flex-shrink:0;
-  text-align:right;
-  white-space:nowrap
+  color:var(--accent);
+  font-weight:var(--font-semibold)
 }
 .home-best-score small {
-  display:block;
-  margin-top:4px;
-  color:var(--muted);
-  font-size:10px;
-  font-weight:400
+  font-weight:var(--font-regular);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap
 }
