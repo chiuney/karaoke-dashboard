@@ -1,0 +1,60 @@
+:root {
+  --ink:#18212b;
+  --muted:#73808d;
+  --line:#e5e9ee;
+  --paper:#f7f8fa;
+  --card:#fff;
+  --accent:#2e6f73
+}
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif
+}
+.app-shell {
+  max-width:720px;
+  margin:0 auto;
+  min-height:100vh;
+  padding-bottom:92px
+}
+.content {
+  padding:0 20px 36px
+}
+.top {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:28px 0 22px;
+  border-bottom:1px solid var(--line)
+}
+.brand-mark {
+  width:36px;
+  height:36px;
+  border:1.5px solid var(--accent);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--accent);
+  font-size:31px;
+  line-height:1
+}
+.eyebrow,.kicker {
+  font-size:10px;
+  letter-spacing:.18em;
+  color:var(--accent);
+  font-weight:700;
+  margin:0 0 5px
+}
+.top h1 {
+  font-size:22px;
+  letter-spacing:.04em;
+  margin:0;
+  font-weight:600
+}
+.hero,.lede {
+  display:none
+}
